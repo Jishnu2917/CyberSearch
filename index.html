@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSearch - Enhanced Security Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://cse.google.com/cse.js?cx=22a9754625e634a70"></script>
+</head>
+<body>
+    <!-- Matrix Rain Background -->
+    <canvas id="matrix-rain" class="matrix-background"></canvas>
+    
+    <!-- Cursor Trail -->
+    <div id="cursor-trail"></div>
+
+    <!-- Main Homepage -->
+    <div id="homepage" class="page active">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-text glitch" data-text="CyberSearch">CyberSearch</span>
+                    <span class="logo-subtitle">Enhanced Security Intelligence</span>
+                </div>
+                
+                <div class="header-controls">
+                    <button id="theme-toggle" class="control-btn" title="Toggle Theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button id="settings-btn" class="control-btn" title="Settings">
+                        <span class="settings-icon">⚙️</span>
+                    </button>
+                    <button id="shortcuts-btn" class="control-btn" title="Keyboard Shortcuts (?)">
+                        <span class="shortcuts-icon">⌨️</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Search Section -->
+        <main class="main-content">
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            class="search-input" 
+                            placeholder="Search cybersecurity intelligence..."
+                            autocomplete="off"
+                        >
+                        <button id="voice-btn" class="voice-btn" title="Voice Search (Ctrl+K)">
+                            <span class="voice-icon">🎤</span>
+                            <span class="voice-pulse"></span>
+                        </button>
+                        <button id="search-btn" class="search-btn" title="Search">
+                            <span class="search-icon">🔍</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Auto-suggestions dropdown -->
+                    <div id="suggestions-dropdown" class="suggestions-dropdown hidden">
+                        <div class="suggestions-list"></div>
+                    </div>
+
+                    <!-- Search History dropdown -->
+                    <div id="history-dropdown" class="history-dropdown hidden">
+                        <div class="history-header">
+                            <span>Recent Searches</span>
+                            <button id="clear-history-btn" class="clear-history-btn">Clear</button>
+                        </div>
+                        <div class="history-list"></div>
+                    </div>
+                </div>
+
+                <!-- Discover Button -->
+                <div class="discover-section">
+                    <button id="discover-btn" class="discover-btn">
+                        <span class="discover-icon">📰</span>
+                        <span class="discover-text">Discover News</span>
+                        <span class="discover-glow"></span>
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="shortcut-hint">
+                        Press <kbd>/</kbd> to focus search • <kbd>?</kbd> for shortcuts • <kbd>Ctrl+D</kbd> for news
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Search Results Page -->
+    <div id="search-page" class="page">
+        <header class="results-header">
+            <div class="results-header-content">
+                <button id="back-to-home" class="back-btn">← Back</button>
+                <div class="search-box-mini">
+                    <input type="text" id="search-input-results" class="search-input-mini" placeholder="Search...">
+                    <button id="search-btn-results" class="search-btn-mini">🔍</button>
+                </div>
+                <div class="results-info">
+                    <span id="results-count">Searching...</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="results-container">
+            <div class="results-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="cybersecurity">Cybersecurity</button>
+                <button class="filter-btn" data-filter="malware">Malware</button>
+                <button class="filter-btn" data-filter="vulnerability">Vulnerability</button>
+                <button class="filter-btn" data-filter="privacy">Privacy</button>
+            </div>
+
+            <!-- Google CSE Results Container -->
+            <div class="search-results">
+                <div id="loading-spinner" class="loading-spinner hidden">
+                    <div class="cyber-spinner"></div>
+                    <div class="loading-text">Scanning the grid...</div>
+                </div>
+                <div class="gcse-search" data-enableHistory="false" data-enableAutoComplete="false"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Page -->
+    <div id="news-page" class="page">
+        <header class="news-header">
+            <div class="news-header-content">
+                <button id="back-to-home-news" class="back-btn">← Back to Search</button>
+                <h1 class="news-title glitch" data-text="Cyber Intelligence Feed">Cyber Intelligence Feed</h1>
+            </div>
+        </header>
+
+        <div class="news-container">
+            <div class="news-filters">
+                <button class="news-filter-btn active" data-category="all">All News</button>
+                <button class="news-filter-btn" data-category="cybersecurity">Cybersecurity</button>
+                <button class="news-filter-btn" data-category="artificial-intelligence">AI/ML</button>
+                <button class="news-filter-btn" data-category="technology">Technology</button>
+                <button class="news-filter-btn" data-category="privacy">Privacy</button>
+            </div>
+
+            <div class="news-grid">
+                <div id="news-loading" class="news-loading hidden">
+                    <div class="cyber-spinner"></div>
+                    <div class="loading-text">Loading intelligence feed...</div>
+                </div>
+                <div id="news-content" class="news-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button id="close-settings" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="sound-toggle" checked>
+                        Enable Sound Effects
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">News Categories:</label>
+                    <div class="news-categories">
+                        <label><input type="checkbox" value="cybersecurity" checked> Cybersecurity</label>
+                        <label><input type="checkbox" value="artificial-intelligence" checked> AI/ML</label>
+                        <label><input type="checkbox" value="technology" checked> Technology</label>
+                        <label><input type="checkbox" value="privacy" checked> Privacy</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shortcuts Modal -->
+    <div id="shortcuts-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Keyboard Shortcuts</h2>
+                <button id="close-shortcuts" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-list">
+                    <div class="shortcut-item">
+                        <kbd>/</kbd>
+                        <span>Focus search</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Esc</kbd>
+                        <span>Clear search / Go home</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Tab</kbd>
+                        <span>Switch filters</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl+K</kbd>
+                        <span>Voice search</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl+D</kbd>
+                        <span>Discover news</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl+H</kbd>
+                        <span>Search history</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl+,</kbd>
+                        <span>Settings</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio for sound effects -->
+    <audio id="click-sound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmIfCDuN0+7Hc" />
+    </audio>
+    
+    <script src="app.js"></script>
+</body>
+</html>

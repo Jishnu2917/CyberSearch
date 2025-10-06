@@ -3,236 +3,329 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberSearch - Enhanced Security Search</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <title>PersonaSearch - AI-Powered Personalized Search Engine</title>
     <link rel="stylesheet" href="style.css">
-    <script async src="https://cse.google.com/cse.js?cx=22a9754625e634a70"></script>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="description" content="Advanced personalized search engine with AI assistance and multi-modal capabilities">
+    <meta name="theme-color" content="#1FB8CD">
 </head>
 <body>
-    <!-- Matrix Rain Background -->
-    <canvas id="matrix-rain" class="matrix-background"></canvas>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
     
-    <!-- Cursor Trail -->
-    <div id="cursor-trail"></div>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">CyberSearch</div>
+                <div class="logo-subtitle">AI-Powered Intelligence</div>
+            </div>
+            <div class="nav-center">
+                <div class="nav-links">
+                    <button class="nav-btn active" data-section="home">
+                        <span class="nav-icon">🏠</span>
+                        <span>Home</span>
+                    </button>
+                    <button class="nav-btn" data-section="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="nav-btn" data-section="advanced">
+                        <span class="nav-icon">⚙</span>
+                        <span>Advanced</span>
+                    </button>
+                    <button class="nav-btn" data-section="analytics">
+                        <span class="nav-icon">📈</span>
+                        <span>Analytics</span>
+                    </button>
+                </div>
+            </div>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌓</button>
+                <div class="user-profile">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%231FB8CD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'%3E%3C/path%3E%3Ccircle cx='12' cy='7' r='4'%3E%3C/circle%3E%3C/svg%3E" alt="User Avatar" class="avatar">
+                </div>
+            </div>
+        </nav>
+    </header>
 
-    <!-- Main Homepage -->
-    <div id="homepage" class="page active">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-content">
-                <div class="logo">
-                    <span class="logo-text glitch" data-text="CyberSearch">CyberSearch</span>
-                    <span class="logo-subtitle">Enhanced Security Intelligence</span>
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">CyberSearch</span>
+                        <span class="hero-subtitle">Next-Generation AI Search</span>
+                    </h1>
+                    <p class="hero-description">Experience intelligent search powered by advanced AI, personalized for your unique needs</p>
                 </div>
                 
-                <div class="header-controls">
-                    <button id="theme-toggle" class="control-btn" title="Toggle Theme">
-                        <span class="theme-icon">🌙</span>
-                    </button>
-                    <button id="settings-btn" class="control-btn" title="Settings">
-                        <span class="settings-icon">⚙️</span>
-                    </button>
-                    <button id="shortcuts-btn" class="control-btn" title="Keyboard Shortcuts (?)">
-                        <span class="shortcuts-icon">⌨️</span>
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <!-- Main Search Section -->
-        <main class="main-content">
-            <div class="search-container">
-                <div class="search-wrapper">
-                    <div class="search-box">
-                        <input 
-                            type="text" 
-                            id="search-input" 
-                            class="search-input" 
-                            placeholder="Search cybersecurity intelligence..."
-                            autocomplete="off"
-                        >
-                        <button id="voice-btn" class="voice-btn" title="Voice Search (Ctrl+K)">
-                            <span class="voice-icon">🎤</span>
-                            <span class="voice-pulse"></span>
-                        </button>
-                        <button id="search-btn" class="search-btn" title="Search">
-                            <span class="search-icon">🔍</span>
-                        </button>
+                <div class="search-container">
+                    <div class="search-box-container">
+                        <div class="search-input-wrapper">
+                            <input type="text" id="searchInput" placeholder="Ask anything... AI will find the perfect answer" class="search-input">
+                            <button class="voice-search-btn" id="voiceSearchBtn" title="Voice Search">🎤</button>
+                        </div>
+                        
+                        <div class="search-engines">
+                            <button class="engine-btn active" data-engine="google">
+                                <span class="engine-icon">🌐</span>
+                                <span>Web</span>
+                            </button>
+                            <button class="engine-btn" data-engine="academic">
+                                <span class="engine-icon">🎓</span>
+                                <span>Academic</span>
+                            </button>
+                            <button class="engine-btn" data-engine="news">
+                                <span class="engine-icon">📰</span>
+                                <span>News</span>
+                            </button>
+                        </div>
+                        
+                        <div class="search-actions">
+                            <button class="btn btn-primary search-btn" id="searchBtn">
+                                <span>🔍 Search</span>
+                            </button>
+                            <button class="btn btn-secondary" id="feelingLuckyBtn">
+                                <span>✨ I'm Feeling Smart</span>
+                            </button>
+                        </div>
                     </div>
                     
-                    <!-- Auto-suggestions dropdown -->
-                    <div id="suggestions-dropdown" class="suggestions-dropdown hidden">
-                        <div class="suggestions-list"></div>
-                    </div>
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
 
-                    <!-- Search History dropdown -->
-                    <div id="history-dropdown" class="history-dropdown hidden">
-                        <div class="history-header">
-                            <span>Recent Searches</span>
-                            <button id="clear-history-btn" class="clear-history-btn">Clear</button>
+                <div class="trending-section">
+                    <h3>🔥 Trending Now</h3>
+                    <div class="trending-tags" id="trendingTags"></div>
+                </div>
+            </div>
+
+            <div class="search-results" id="searchResults"></div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h2>Personal Dashboard</h2>
+                    <p>Your search analytics and personalized insights</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Search History</h3>
+                            <button class="card-action" id="clearHistoryBtn">Clear All</button>
                         </div>
-                        <div class="history-list"></div>
+                        <div class="card-body" id="searchHistory"></div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Search Analytics</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="analytics-chart" id="analyticsChart" style="position: relative; height: 300px;">
+                                <canvas id="searchChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>AI Recommendations</h3>
+                        </div>
+                        <div class="card-body" id="recommendations"></div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Saved Searches</h3>
+                        </div>
+                        <div class="card-body" id="savedSearches"></div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Discover Button -->
-                <div class="discover-section">
-                    <button id="discover-btn" class="discover-btn">
-                        <span class="discover-icon">📰</span>
-                        <span class="discover-text">Discover News</span>
-                        <span class="discover-glow"></span>
-                    </button>
+        <!-- Advanced Section -->
+        <section id="advanced" class="section">
+            <div class="advanced-container">
+                <div class="advanced-header">
+                    <h2>Advanced Search & Settings</h2>
+                    <p>Customize your search experience with powerful tools</p>
                 </div>
-
-                <!-- Quick Actions -->
-                <div class="quick-actions">
-                    <div class="shortcut-hint">
-                        Press <kbd>/</kbd> to focus search • <kbd>?</kbd> for shortcuts • <kbd>Ctrl+D</kbd> for news
+                
+                <div class="advanced-grid">
+                    <div class="advanced-card">
+                        <div class="card-header">
+                            <h3>Search Filters</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Language</label>
+                                <select class="form-control" id="languageSelect">
+                                    <option value="en">English</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Region</label>
+                                <select class="form-control" id="regionSelect">
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Safe Search</label>
+                                <select class="form-control" id="safeSearchSelect">
+                                    <option value="strict">Strict</option>
+                                    <option value="moderate">Moderate</option>
+                                    <option value="off">Off</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="advanced-card">
+                        <div class="card-header">
+                            <h3>AI Assistant Settings</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">AI Response Style</label>
+                                <select class="form-control" id="aiStyleSelect">
+                                    <option value="concise">Concise</option>
+                                    <option value="detailed">Detailed</option>
+                                    <option value="creative">Creative</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Personalization Level</label>
+                                <input type="range" class="form-control" id="personalizationRange" min="0" max="100" value="75">
+                                <div class="range-labels">
+                                    <span>Generic</span>
+                                    <span>Highly Personalized</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="advanced-card">
+                        <div class="card-header">
+                            <h3>Privacy & Data</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="privacy-settings">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="trackingToggle" checked>
+                                    <span class="slider">Enable Search Tracking</span>
+                                </label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="analyticsToggle" checked>
+                                    <span class="slider">Analytics Collection</span>
+                                </label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="personalizationToggle" checked>
+                                    <span class="slider">Personalized Results</span>
+                                </label>
+                            </div>
+                            <button class="btn btn-outline" id="exportDataBtn">Export My Data</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </main>
-    </div>
+        </section>
 
-    <!-- Search Results Page -->
-    <div id="search-page" class="page">
-        <header class="results-header">
-            <div class="results-header-content">
-                <button id="back-to-home" class="back-btn">← Back</button>
-                <div class="search-box-mini">
-                    <input type="text" id="search-input-results" class="search-input-mini" placeholder="Search...">
-                    <button id="search-btn-results" class="search-btn-mini">🔍</button>
+        <!-- Analytics Section -->
+        <section id="analytics" class="section">
+            <div class="analytics-container">
+                <div class="analytics-header">
+                    <h2>Search Analytics & Insights</h2>
+                    <p>Deep insights into your search patterns and trends</p>
                 </div>
-                <div class="results-info">
-                    <span id="results-count">Searching...</span>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <h3>Search Volume Trends</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="volumeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <h3>Top Search Categories</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="categoriesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <h3>Global Trending Topics</h3>
+                        </div>
+                        <div class="card-body" id="globalTrends"></div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <h3>Featured Content</h3>
+                        </div>
+                        <div class="card-body" id="featuredContent"></div>
+                    </div>
                 </div>
             </div>
-        </header>
+        </section>
+    </main>
 
-        <div class="results-container">
-            <div class="results-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="cybersecurity">Cybersecurity</button>
-                <button class="filter-btn" data-filter="malware">Malware</button>
-                <button class="filter-btn" data-filter="vulnerability">Vulnerability</button>
-                <button class="filter-btn" data-filter="privacy">Privacy</button>
-            </div>
-
-            <!-- Google CSE Results Container -->
-            <div class="search-results">
-                <div id="loading-spinner" class="loading-spinner hidden">
-                    <div class="cyber-spinner"></div>
-                    <div class="loading-text">Scanning the grid...</div>
-                </div>
-                <div class="gcse-search" data-enableHistory="false" data-enableAutoComplete="false"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- News Page -->
-    <div id="news-page" class="page">
-        <header class="news-header">
-            <div class="news-header-content">
-                <button id="back-to-home-news" class="back-btn">← Back to Search</button>
-                <h1 class="news-title glitch" data-text="Cyber Intelligence Feed">Cyber Intelligence Feed</h1>
-            </div>
-        </header>
-
-        <div class="news-container">
-            <div class="news-filters">
-                <button class="news-filter-btn active" data-category="all">All News</button>
-                <button class="news-filter-btn" data-category="cybersecurity">Cybersecurity</button>
-                <button class="news-filter-btn" data-category="artificial-intelligence">AI/ML</button>
-                <button class="news-filter-btn" data-category="technology">Technology</button>
-                <button class="news-filter-btn" data-category="privacy">Privacy</button>
-            </div>
-
-            <div class="news-grid">
-                <div id="news-loading" class="news-loading hidden">
-                    <div class="cyber-spinner"></div>
-                    <div class="loading-text">Loading intelligence feed...</div>
-                </div>
-                <div id="news-content" class="news-content"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Settings Modal -->
-    <div id="settings-modal" class="modal hidden">
-        <div class="modal-overlay"></div>
+    <!-- AI Assistant Modal -->
+    <div class="modal hidden" id="aiAssistant">
+        <div class="modal-backdrop"></div>
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Settings</h2>
-                <button id="close-settings" class="close-btn">×</button>
+                <h3>AI Search Assistant</h3>
+                <button class="modal-close" id="closeAssistant">×</button>
             </div>
             <div class="modal-body">
-                <div class="setting-group">
-                    <label class="setting-label">
-                        <input type="checkbox" id="sound-toggle" checked>
-                        Enable Sound Effects
-                    </label>
-                </div>
-                <div class="setting-group">
-                    <label class="setting-label">News Categories:</label>
-                    <div class="news-categories">
-                        <label><input type="checkbox" value="cybersecurity" checked> Cybersecurity</label>
-                        <label><input type="checkbox" value="artificial-intelligence" checked> AI/ML</label>
-                        <label><input type="checkbox" value="technology" checked> Technology</label>
-                        <label><input type="checkbox" value="privacy" checked> Privacy</label>
-                    </div>
+                <div class="ai-conversation" id="aiConversation"></div>
+                <div class="ai-input-area">
+                    <input type="text" id="aiInput" placeholder="Ask your AI assistant..." class="form-control">
+                    <button class="btn btn-primary" id="sendAiMessage">Send</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Shortcuts Modal -->
-    <div id="shortcuts-modal" class="modal hidden">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Keyboard Shortcuts</h2>
-                <button id="close-shortcuts" class="close-btn">×</button>
-            </div>
-            <div class="modal-body">
-                <div class="shortcuts-list">
-                    <div class="shortcut-item">
-                        <kbd>/</kbd>
-                        <span>Focus search</span>
-                    </div>
-                    <div class="shortcut-item">
-                        <kbd>Esc</kbd>
-                        <span>Clear search / Go home</span>
-                    </div>
-                    <div class="shortcut-item">
-                        <kbd>Tab</kbd>
-                        <span>Switch filters</span>
-                    </div>
-                    <div class="shortcut-item">
-                        <kbd>Ctrl+K</kbd>
-                        <span>Voice search</span>
-                    </div>
-                    <div class="shortcut-item">
-                        <kbd>Ctrl+D</kbd>
-                        <span>Discover news</span>
-                    </div>
-                    <div class="shortcut-item">
-                        <kbd>Ctrl+H</kbd>
-                        <span>Search history</span>
-                    </div>
-                    <div class="shortcut-item">
-                        <kbd>Ctrl+,</kbd>
-                        <span>Settings</span>
-                    </div>
-                </div>
+    <!-- Loading Modal -->
+    <div class="modal hidden" id="loadingModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content loading-modal">
+            <div class="loading-animation">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">Processing your request...</div>
             </div>
         </div>
     </div>
 
-    <!-- Audio for sound effects -->
-    <audio id="click-sound" preload="auto">
-        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmIfCDuN0+7Hc" />
-    </audio>
-    
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
